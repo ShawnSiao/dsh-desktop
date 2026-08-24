@@ -12,12 +12,12 @@ import {
 
 describe('desktop directory picker client bridge', () => {
   it('returns a native path from the same-origin desktop route', async () => {
-    const request = vi.fn(async () => new Response(JSON.stringify({ path: 'C:\\Work' }), {
+    const request = vi.fn(async () => new Response(JSON.stringify({ path: 'C:\\测试\\项目' }), {
       status: 200,
       headers: { 'content-type': 'application/json' },
     }))
 
-    await expect(requestDesktopDirectory(request)).resolves.toBe('C:\\Work')
+    await expect(requestDesktopDirectory(request)).resolves.toBe('C:\\测试\\项目')
     expect(request).toHaveBeenCalledWith(DESKTOP_DIRECTORY_PICKER_PATH, {
       method: 'POST',
       headers: { accept: 'application/json' },
@@ -37,14 +37,14 @@ describe('desktop directory picker client bridge', () => {
       headers: { 'content-type': 'application/json' },
     }))
 
-    await expect(requestDesktopDirectoryValidation('E:\\repo', request)).resolves.toBe(false)
+    await expect(requestDesktopDirectoryValidation('E:\\测试\\项目', request)).resolves.toBe(false)
     expect(request).toHaveBeenCalledWith(DESKTOP_DIRECTORY_VALIDATOR_PATH, {
       method: 'POST',
       headers: {
         accept: 'application/json',
         'content-type': 'application/json',
       },
-      body: JSON.stringify({ path: 'E:\\repo' }),
+      body: JSON.stringify({ path: 'E:\\测试\\项目' }),
     })
   })
 

@@ -29,9 +29,9 @@ describe('Electron workspace admission', () => {
     const first = subject.pickDirectory()
     const second = subject.pickDirectory()
     expect(showOpenDialog).toHaveBeenCalledOnce()
-    finish?.({ canceled: false, filePaths: ['C:\\Work'] })
+    finish?.({ canceled: false, filePaths: ['C:\\测试\\项目'] })
 
-    await expect(Promise.all([first, second])).resolves.toEqual(['C:\\Work', 'C:\\Work'])
+    await expect(Promise.all([first, second])).resolves.toEqual(['C:\\测试\\项目', 'C:\\测试\\项目'])
     showOpenDialog.mockResolvedValueOnce({ canceled: true, filePaths: [] })
     await expect(subject.pickDirectory()).resolves.toBeNull()
     expect(showOpenDialog).toHaveBeenCalledTimes(2)

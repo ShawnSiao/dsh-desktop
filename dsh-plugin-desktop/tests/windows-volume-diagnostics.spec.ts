@@ -1,3 +1,6 @@
+import { mkdir, mkdtemp, realpath, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
   diagnoseWindowsVolumes,
@@ -12,12 +15,20 @@ function query(info: WindowsVolumeInfo) {
 }
 
 describe('Windows volume diagnostics', () => {
-  it.runIf(process.platform === 'win32')('queries the host volume through Windows APIs', () => {
-    const info = windowsVolumeQuery()(process.cwd())
+  it.runIf(process.platform === 'win32')('queries a Unicode workspace path through Windows APIs', async () => {
+    const root = await realpath(await mkdtemp(join(tmpdir(), 'dsh-volume-unicode-')))
+    try {
+      const workspace = join(root, '测试', '项目')
+      await mkdir(workspace, { recursive: true })
 
-    expect(info.root).toMatch(/^[A-Z]:\\$/iu)
-    expect(info.fileSystem.length).toBeGreaterThan(0)
-    expect(info.driveType).toBeGreaterThan(0)
+      const info = windowsVolumeQuery()(workspace)
+
+      expect(info.root).toMatch(/^[A-Z]:\\$/iu)
+      expect(info.fileSystem.length).toBeGreaterThan(0)
+      expect(info.driveType).toBeGreaterThan(0)
+    } finally {
+      await rm(root, { recursive: true, force: true })
+    }
   })
 
   it('skips non-Windows hosts without touching the query', () => {

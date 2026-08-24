@@ -33,7 +33,7 @@ function response(): ServerResponse & {
 
 describe('desktop directory picker route', () => {
   it('returns the path selected by the native desktop adapter', async () => {
-    const pick = vi.fn(async () => 'C:\\Work')
+    const pick = vi.fn(async () => 'C:\\测试\\项目')
     const res = response()
 
     await handleDesktopDirectoryPickerRequest(
@@ -46,7 +46,7 @@ describe('desktop directory picker route', () => {
     expect(pick).toHaveBeenCalledOnce()
     expect(res.statusCode).toBe(200)
     expect(res.setHeader).toHaveBeenCalledWith('content-type', 'application/json; charset=utf-8')
-    expect(JSON.parse(res.body)).toEqual({ path: 'C:\\Work' })
+    expect(JSON.parse(res.body)).toEqual({ path: 'C:\\测试\\项目' })
   })
 
   it('keeps cancellation distinct from route failure', async () => {
@@ -95,13 +95,13 @@ describe('desktop directory validation route', () => {
     const res = response()
 
     await handleDesktopDirectoryValidationRequest(
-      jsonRequest({ path: 'E:\\repo' }),
+      jsonRequest({ path: 'E:\\测试\\项目' }),
       res,
       'http://127.0.0.1:43120',
       validate,
     )
 
-    expect(validate).toHaveBeenCalledWith('E:\\repo')
+    expect(validate).toHaveBeenCalledWith('E:\\测试\\项目')
     expect(res.statusCode).toBe(200)
     expect(JSON.parse(res.body)).toEqual({ allowed: false })
   })
