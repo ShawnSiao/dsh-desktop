@@ -22,6 +22,9 @@ const publicFiles = [
   'docs/architecture/compatibility-layer.i18n.yaml',
   'docs/architecture/compatibility-layer.md',
   'docs/architecture/compatibility-layer.zh.md',
+  'docs/architecture/stage-a-contract-slice.i18n.yaml',
+  'docs/architecture/stage-a-contract-slice.md',
+  'docs/architecture/stage-a-contract-slice.zh.md',
   'docs/research/dsh-plugin-needs.i18n.yaml',
   'docs/research/dsh-plugin-needs.md',
   'docs/research/dsh-plugin-needs.zh.md',
@@ -81,6 +84,10 @@ const pairs = [
   [
     'docs/architecture/compatibility-layer.i18n.yaml',
     ['docs/architecture/compatibility-layer.md', 'docs/architecture/compatibility-layer.zh.md'],
+  ],
+  [
+    'docs/architecture/stage-a-contract-slice.i18n.yaml',
+    ['docs/architecture/stage-a-contract-slice.md', 'docs/architecture/stage-a-contract-slice.zh.md'],
   ],
   [
     'docs/research/dsh-plugin-needs.i18n.yaml',

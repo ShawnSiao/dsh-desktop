@@ -1,0 +1,4 @@
+# Bilingual-pair consistency record. Both languages carry equal authority.
+# Update both files and record their normalized Git blob hashes after editing either side.
+stage-a-contract-slice.md: 65d2b2a9d77d5acad37e218d1c177327cd91cc7f
+stage-a-contract-slice.zh.md: 0dbcab5ac45a7103fa9621e5c5e1dd24dc5fbcb6

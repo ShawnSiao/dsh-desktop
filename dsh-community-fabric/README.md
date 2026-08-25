@@ -43,6 +43,7 @@ Community review also exposed several important problems that should not be forc
 ## Read and participate
 
 - [Compatibility layer and developer framework](docs/architecture/compatibility-layer.md)
+- [Stage A contract slice and implementation gates](docs/architecture/stage-a-contract-slice.md)
 - [RFC 0001: Plugin Manifest, Capabilities, and Events](docs/rfcs/0001-plugin-manifest-capabilities-events.md)
 - [RFC 0002: Runtime, Presentation, Control, Transport, and Invocation](docs/rfcs/0002-runtime-presentation-invocation-transport.md)
 - [RFC 0003: Service Providers and Deterministic Composition](docs/rfcs/0003-service-providers-and-composition.md)

@@ -43,6 +43,7 @@ Capability 声明有助于兼容判断、用户确认和审计，但它**不会�
 ## 阅读与参与
 
 - [兼容层与开发框架设计](docs/architecture/compatibility-layer.zh.md)
+- [Stage A 契约切片与实施闸门](docs/architecture/stage-a-contract-slice.zh.md)
 - [RFC 0001：Plugin Manifest、Capability 与事件模型](docs/rfcs/0001-plugin-manifest-capabilities-events.zh.md)
 - [RFC 0002：Runtime、Presentation、Control、Transport 与 Invocation](docs/rfcs/0002-runtime-presentation-invocation-transport.zh.md)
 - [RFC 0003：Service Provider 与确定性组合](docs/rfcs/0003-service-providers-and-composition.zh.md)
